@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Info.plist — Aether
+  Declares the usage strings, background modes, and Live Activity support
+  required by Sections 4B (persistent notifications / Live Activities) and
+  4C (background geofence monitoring).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>Aether</string>
+
+    <!-- Location: always-on for background geofencing (Section 4C) -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Aether uses your location to trigger reminders when you arrive at or leave a place.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Aether monitors location perimeters in the background so proximity reminders fire even when the app is closed.</string>
+
+    <!-- Background modes for region monitoring + processing -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>processing</string>
+        <string>remote-notification</string>
+    </array>
+
+    <!-- Live Activities (Section 4B) -->
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+    <key>NSSupportsLiveActivitiesFrequentUpdates</key>
+    <true/>
+
+    <!-- Required device capabilities: gyroscope drives glass parallax -->
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>gyroscope</string>
+    </array>
+
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>CanvasDark</string>
+    </dict>
+</dict>
+</plist>
